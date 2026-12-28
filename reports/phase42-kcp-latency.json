@@ -1,0 +1,121 @@
+{
+  "after": {
+    "schema": 1,
+    "measured_unix": 1798478124,
+    "method": "TCP application payload through preconfigured local tunnel; not physical packet loss",
+    "results": [
+      {
+        "name": "kcp-direct",
+        "mode": "direct",
+        "transport": "kcp",
+        "bbr": false,
+        "port": 60513,
+        "rtt_ms": 52.393,
+        "p95_ms": 81.721,
+        "jitter_ms": 1.014,
+        "loaded_p95_ms": 61.643,
+        "loaded_samples": 129,
+        "setup_ms": 318.343,
+        "upload_mbps": 0.662,
+        "download_mbps": 0.695,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          443234
+        ],
+        "download_test_bytes": [
+          440324
+        ],
+        "balanced_score": 82.89
+      },
+      {
+        "name": "kcp-reverse",
+        "mode": "reverse",
+        "transport": "kcp",
+        "bbr": false,
+        "port": 43351,
+        "rtt_ms": 54.908,
+        "p95_ms": 55.691,
+        "jitter_ms": 0.94,
+        "loaded_p95_ms": 57.038,
+        "loaded_samples": 102,
+        "setup_ms": 115.779,
+        "upload_mbps": 1.019,
+        "download_mbps": 0.657,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          269034
+        ],
+        "download_test_bytes": [
+          492439
+        ],
+        "balanced_score": 92.32
+      }
+    ],
+    "recommended": {
+      "balanced": "kcp-reverse",
+      "speed": "kcp-direct",
+      "gaming": "kcp-reverse",
+      "upload": "kcp-reverse",
+      "download": "kcp-direct",
+      "under_load": "kcp-reverse"
+    },
+    "settings_hints": {
+      "balanced": {
+        "transport": "kcp",
+        "mode": "reverse",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "speed": {
+        "transport": "kcp",
+        "mode": "direct",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "gaming": {
+        "transport": "kcp",
+        "mode": "reverse",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "upload": {
+        "transport": "kcp",
+        "mode": "reverse",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "download": {
+        "transport": "kcp",
+        "mode": "direct",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "under_load": {
+        "transport": "kcp",
+        "mode": "reverse",
+        "bbr": false,
+        "profile": "balanced"
+      }
+    },
+    "resource": {
+      "rss_kib_before": [
+        4840,
+        4892
+      ],
+      "rss_kib_after": [
+        5456,
+        5392
+      ],
+      "cpu_seconds": 1.17,
+      "elapsed_seconds": 23.473
+    }
+  }
+}

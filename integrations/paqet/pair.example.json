@@ -1,0 +1,16 @@
+{
+  "mode": "reverse",
+  "wire_port": 9999,
+  "dial_port": 33080,
+  "listen_port": 33081,
+  "entry": {
+    "interface": "eth0",
+    "ipv4": "192.0.2.10",
+    "gateway_mac": "02:00:00:00:00:01"
+  },
+  "exit": {
+    "interface": "eth0",
+    "ipv4": "198.51.100.20",
+    "gateway_mac": "02:00:00:00:00:02"
+  }
+}

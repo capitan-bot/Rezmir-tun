@@ -1,0 +1,7 @@
+configuration and TLS files valid
+configuration and TLS files valid
+PASS primary reverse tcp
+PASS cut + fallback reverse tcp
+PASS recovery + failback reverse tcp RSS VmRSS:	    5292 kB VmRSS:	    5252 kB
+Local bind accepted (not proof of end-to-end reachability or IP spoofing)
+PASS source bind valid / unassigned rejected

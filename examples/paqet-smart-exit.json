@@ -1,0 +1,35 @@
+{
+  "role": "exit",
+  "ca": "/etc/rezmir/tls/ca.pem",
+  "cert": "/etc/rezmir/tls/cert.pem",
+  "key": "/etc/rezmir/tls/key.pem",
+  "rules": [
+    {
+      "name": "respina-abroad",
+      "mode": "reverse",
+      "protocol": "tcp",
+      "transport": "smart",
+      "max_sessions": 16,
+      "retry_primary_secs": 20,
+      "paths": [
+        {
+          "id": "packet",
+          "transport": "paqet",
+          "link": "127.0.0.1:33080"
+        },
+        {
+          "id": "primary",
+          "transport": "wss",
+          "link": "192.0.2.10:3080"
+        },
+        {
+          "id": "backup",
+          "transport": "quic",
+          "link": "192.0.2.10:3081",
+          "bbr": true
+        }
+      ],
+      "target": "127.0.0.1:9443"
+    }
+  ]
+}

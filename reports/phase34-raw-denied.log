@@ -1,0 +1,4 @@
+PASS spoof source IPs not explicitly assigned to lab interfaces
+PASS actual raw IPv4: receiver observed non-assigned interface source 10.77.2.92
+PASS directional HMAC, replay and tamper rejection
+PASS both raw capabilities denied: ordinary WSS fallback, no spoof

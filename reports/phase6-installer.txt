@@ -1,0 +1,3 @@
+PASS atomic release pointer, failed upgrade rollback, explicit rollback, path validation
+PASS shell syntax and help; systemd service deployment not executed in this test
+PASS: three release binaries report 0.6.0

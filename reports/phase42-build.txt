@@ -1,0 +1,18 @@
+    Blocking waiting for file lock on build directory
+   Compiling rezmir-core v0.4.2 (Rezmir-Phase4.2)
+warning: use of deprecated function `tokio_rustls::rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> src/control/mod.rs:119:76
+    |
+119 |         ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+    |                                                                            ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated function `tokio_rustls::rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> src/control/mod.rs:131:76
+    |
+131 |         ServerConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+    |                                                                            ^^^^^^^^^^^^^^^^
+
+warning: `rezmir-core` (lib) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 1m 17s

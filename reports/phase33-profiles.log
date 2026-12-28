@@ -1,0 +1,21 @@
+Generated isolated private lab config: double direct
+PASS profile pair double direct
+Generated isolated private lab config: double reverse
+PASS profile pair double reverse
+Generated isolated private lab config: entry-only direct
+PASS profile pair entry-only direct
+Generated isolated private lab config: entry-only reverse
+PASS profile pair entry-only reverse
+Generated isolated private lab config: exit-only direct
+PASS profile pair exit-only direct
+Generated isolated private lab config: exit-only reverse
+PASS profile pair exit-only reverse
+Generated isolated private lab config: normal direct
+PASS profile pair normal direct
+Generated isolated private lab config: normal reverse
+PASS profile pair normal reverse
+PASS reject normal source mismatch
+PASS reject invalid peer mode
+PASS reject public source rejected
+PASS reject unknown mode
+PASS reject peer overlap

@@ -1,0 +1,4 @@
+PASS spoof source IPs not explicitly assigned to lab interfaces
+PASS actual raw IPv4: receiver observed non-assigned interface source 10.77.2.92
+PASS directional HMAC, replay and tamper rejection
+PASS real raw+QUIC data reverse udp core RSS VmRSS:	    5440 kB VmRSS:	    5436 kB bridge RSS VmRSS:	   12928 kB VmRSS:	   12928 kB

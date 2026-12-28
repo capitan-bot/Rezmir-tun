@@ -1,0 +1,12 @@
+PASS TLS 1.3 health and version 0.4.2
+PASS admin authentication, untrusted TLS rejected, HTML/JS
+PASS two roles, CLI invite, enrollment, one-time token, heartbeat
+IDLE panel: RSS 3.16 MiB, CPU 0.091% of one logical CPU
+IDLE entry agent: RSS 2.61 MiB, CPU 0.000% of one logical CPU
+IDLE exit agent: RSS 2.69 MiB, CPU 0.000% of one logical CPU
+PASS panel provisions both cores and TCP reverse echo
+PASS invalid configuration rejected, previous tunnel still carries data
+PASS data plane survives panel outage
+PASS cached config restores while panel offline
+PASS panel persistence and reconnect
+PASS stop and revoke

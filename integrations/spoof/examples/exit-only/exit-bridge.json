@@ -1,0 +1,13 @@
+{
+  "role": "dialer",
+  "receive_ip": "10.77.2.20",
+  "source_ip": "10.77.2.92",
+  "peer_receive_ip": "10.77.1.10",
+  "peer_source_ip": "10.77.1.10",
+  "wire_port": 33992,
+  "peer_wire_port": 33991,
+  "shim_port": 33982,
+  "core_port": 33983,
+  "source_mode": "spoof",
+  "peer_source_mode": "normal"
+}

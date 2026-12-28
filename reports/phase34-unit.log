@@ -1,0 +1,10 @@
+    Finished `release` profile [optimized] target(s) in 0.24s
+     Running unittests src/bin/rezmir-spoof-bridge.rs (/workspace/scratch/eeb73f900246/Rezmir-Phase1/target/release/build/rezmir-core/cbee8d6868591575/out/rezmir_spoof_bridge-cbee8d6868591575)
+
+running 3 tests
+test tests::directional_auth_replay ... ok
+test tests::header_checksums ... ok
+test tests::replay_reordering_wrap ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

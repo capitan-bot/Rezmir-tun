@@ -1,0 +1,16 @@
+PASS valid smart config
+PASS only one path
+PASS duplicate path ID
+PASS nested smart
+PASS too few sessions
+PASS wrong BBR carrier
+PASS listener source IP
+PASS duplicate listener
+PASS top-level link
+PASS health below minimum
+PASS invalid retry
+PASS invalid path ID
+PASS external nonloopback
+PASS external zero port
+PASS external source IP
+PASS unknown transport

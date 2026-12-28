@@ -1,0 +1,14 @@
+configuration and TLS files valid
+configuration and TLS files valid
+PASS wss direct-tcp
+PASS wss direct-udp
+PASS wss reverse-tcp
+PASS wss reverse-udp
+PASS concurrent wss direct-tcp
+PASS concurrent wss reverse-tcp
+RSS after traffic: VmRSS:	    5264 kB VmRSS:	    5192 kB
+PASS reconnect wss direct-tcp
+PASS reconnect wss direct-udp
+PASS reconnect wss reverse-tcp
+PASS reconnect wss reverse-udp
+PASS invalid config

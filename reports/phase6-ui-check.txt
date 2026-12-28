@@ -1,0 +1,2 @@
+PASS HTML parsing, unique static IDs, JavaScript syntax. Browser rendering not available in this environment.
+PASS dynamic settings / Telegram form / backup list / monitoring render with sample fixture (not visual browser test)

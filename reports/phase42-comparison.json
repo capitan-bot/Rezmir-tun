@@ -1,0 +1,888 @@
+{
+  "before": {
+    "schema": 1,
+    "measured_unix": 1798478006,
+    "method": "TCP application payload through preconfigured local tunnel; not physical packet loss",
+    "results": [
+      {
+        "name": "tcp-direct",
+        "mode": "direct",
+        "transport": "tcp",
+        "bbr": false,
+        "port": 56649,
+        "rtt_ms": 52.856,
+        "p95_ms": 79.509,
+        "jitter_ms": 6.965,
+        "loaded_p95_ms": 55.574,
+        "loaded_samples": 2,
+        "setup_ms": 165.617,
+        "upload_mbps": 139.386,
+        "download_mbps": 148.563,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 72.08
+      },
+      {
+        "name": "tcpmux-direct",
+        "mode": "direct",
+        "transport": "tcpmux",
+        "bbr": false,
+        "port": 40889,
+        "rtt_ms": 53.1,
+        "p95_ms": 56.621,
+        "jitter_ms": 1.012,
+        "loaded_p95_ms": 86.921,
+        "loaded_samples": 11,
+        "setup_ms": 163.242,
+        "upload_mbps": 17.106,
+        "download_mbps": 19.781,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 41.68
+      },
+      {
+        "name": "ws-direct",
+        "mode": "direct",
+        "transport": "ws",
+        "bbr": false,
+        "port": 60291,
+        "rtt_ms": 54.522,
+        "p95_ms": 58.994,
+        "jitter_ms": 1.716,
+        "loaded_p95_ms": 55.147,
+        "loaded_samples": 2,
+        "setup_ms": 214.545,
+        "upload_mbps": 145.766,
+        "download_mbps": 147.197,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 84.96
+      },
+      {
+        "name": "wss-direct",
+        "mode": "direct",
+        "transport": "wss",
+        "bbr": false,
+        "port": 39173,
+        "rtt_ms": 53.099,
+        "p95_ms": 57.129,
+        "jitter_ms": 1.342,
+        "loaded_p95_ms": 55.835,
+        "loaded_samples": 2,
+        "setup_ms": 224.888,
+        "upload_mbps": 153.836,
+        "download_mbps": 152.687,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 89.22
+      },
+      {
+        "name": "quic-direct",
+        "mode": "direct",
+        "transport": "quic",
+        "bbr": false,
+        "port": 54839,
+        "rtt_ms": 52.214,
+        "p95_ms": 53.501,
+        "jitter_ms": 0.867,
+        "loaded_p95_ms": 78.947,
+        "loaded_samples": 14,
+        "setup_ms": 161.049,
+        "upload_mbps": 15.305,
+        "download_mbps": 15.213,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 43.21
+      },
+      {
+        "name": "kcp-direct",
+        "mode": "direct",
+        "transport": "kcp",
+        "bbr": false,
+        "port": 55155,
+        "rtt_ms": 53.346,
+        "p95_ms": 73.809,
+        "jitter_ms": 1.576,
+        "loaded_p95_ms": 68.461,
+        "loaded_samples": 72,
+        "setup_ms": 306.406,
+        "upload_mbps": 0.744,
+        "download_mbps": 1.248,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          355398
+        ],
+        "download_test_bytes": [
+          312246
+        ],
+        "balanced_score": 27.62
+      },
+      {
+        "name": "quic-bbr-direct",
+        "mode": "direct",
+        "transport": "quic",
+        "bbr": true,
+        "port": 37479,
+        "rtt_ms": 51.516,
+        "p95_ms": 69.932,
+        "jitter_ms": 0.177,
+        "loaded_p95_ms": 81.23,
+        "loaded_samples": 15,
+        "setup_ms": 274.657,
+        "upload_mbps": 17.578,
+        "download_mbps": 11.418,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 39.58
+      },
+      {
+        "name": "tcp-reverse",
+        "mode": "reverse",
+        "transport": "tcp",
+        "bbr": false,
+        "port": 51345,
+        "rtt_ms": 51.85,
+        "p95_ms": 73.092,
+        "jitter_ms": 0.345,
+        "loaded_p95_ms": 57.176,
+        "loaded_samples": 2,
+        "setup_ms": 117.738,
+        "upload_mbps": 144.506,
+        "download_mbps": 151.336,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 84.94
+      },
+      {
+        "name": "tcpmux-reverse",
+        "mode": "reverse",
+        "transport": "tcpmux",
+        "bbr": false,
+        "port": 46553,
+        "rtt_ms": 52.108,
+        "p95_ms": 67.911,
+        "jitter_ms": 1.191,
+        "loaded_p95_ms": 54.651,
+        "loaded_samples": 11,
+        "setup_ms": 104.374,
+        "upload_mbps": 20.083,
+        "download_mbps": 20.054,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 37.47
+      },
+      {
+        "name": "ws-reverse",
+        "mode": "reverse",
+        "transport": "ws",
+        "bbr": false,
+        "port": 56221,
+        "rtt_ms": 52.184,
+        "p95_ms": 53.727,
+        "jitter_ms": 0.388,
+        "loaded_p95_ms": 54.546,
+        "loaded_samples": 2,
+        "setup_ms": 104.774,
+        "upload_mbps": 141.021,
+        "download_mbps": 147.974,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 91.18
+      },
+      {
+        "name": "wss-reverse",
+        "mode": "reverse",
+        "transport": "wss",
+        "bbr": false,
+        "port": 49701,
+        "rtt_ms": 51.87,
+        "p95_ms": 53.195,
+        "jitter_ms": 0.662,
+        "loaded_p95_ms": 54.146,
+        "loaded_samples": 2,
+        "setup_ms": 105.262,
+        "upload_mbps": 151.098,
+        "download_mbps": 156.015,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 93.32
+      },
+      {
+        "name": "quic-reverse",
+        "mode": "reverse",
+        "transport": "quic",
+        "bbr": false,
+        "port": 40669,
+        "rtt_ms": 52.921,
+        "p95_ms": 62.597,
+        "jitter_ms": 2.374,
+        "loaded_p95_ms": 58.935,
+        "loaded_samples": 15,
+        "setup_ms": 104.19,
+        "upload_mbps": 15.228,
+        "download_mbps": 14.064,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 34.89
+      },
+      {
+        "name": "kcp-reverse",
+        "mode": "reverse",
+        "transport": "kcp",
+        "bbr": false,
+        "port": 52529,
+        "rtt_ms": 52.175,
+        "p95_ms": 52.962,
+        "jitter_ms": 0.352,
+        "loaded_p95_ms": 56.123,
+        "loaded_samples": 62,
+        "setup_ms": 106.682,
+        "upload_mbps": 1.146,
+        "download_mbps": 1.209,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          327691
+        ],
+        "download_test_bytes": [
+          382069
+        ],
+        "balanced_score": 41.51
+      },
+      {
+        "name": "quic-bbr-reverse",
+        "mode": "reverse",
+        "transport": "quic",
+        "bbr": true,
+        "port": 54435,
+        "rtt_ms": 52.272,
+        "p95_ms": 53.524,
+        "jitter_ms": 1.013,
+        "loaded_p95_ms": 86.753,
+        "loaded_samples": 16,
+        "setup_ms": 121.549,
+        "upload_mbps": 12.799,
+        "download_mbps": 12.066,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 41.48
+      }
+    ],
+    "recommended": {
+      "balanced": "wss-reverse",
+      "speed": "wss-direct",
+      "gaming": "kcp-reverse",
+      "upload": "wss-direct",
+      "download": "wss-reverse",
+      "under_load": "tcpmux-reverse"
+    },
+    "settings_hints": {
+      "balanced": {
+        "transport": "wss",
+        "mode": "reverse",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "speed": {
+        "transport": "wss",
+        "mode": "direct",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "gaming": {
+        "transport": "kcp",
+        "mode": "reverse",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "upload": {
+        "transport": "wss",
+        "mode": "direct",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "download": {
+        "transport": "wss",
+        "mode": "reverse",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "under_load": {
+        "transport": "tcpmux",
+        "mode": "reverse",
+        "bbr": false,
+        "profile": "balanced"
+      }
+    },
+    "resource": {
+      "rss_kib_before": [
+        5796,
+        5796
+      ],
+      "rss_kib_after": [
+        7024,
+        6840
+      ],
+      "cpu_seconds": 1.46,
+      "elapsed_seconds": 37.7
+    }
+  },
+  "after": {
+    "schema": 1,
+    "measured_unix": 1798478049,
+    "method": "TCP application payload through preconfigured local tunnel; not physical packet loss",
+    "results": [
+      {
+        "name": "tcp-direct",
+        "mode": "direct",
+        "transport": "tcp",
+        "bbr": false,
+        "port": 50321,
+        "rtt_ms": 51.631,
+        "p95_ms": 53.954,
+        "jitter_ms": 1.137,
+        "loaded_p95_ms": 55.412,
+        "loaded_samples": 2,
+        "setup_ms": 159.916,
+        "upload_mbps": 146.163,
+        "download_mbps": 144.499,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 89.78
+      },
+      {
+        "name": "tcpmux-direct",
+        "mode": "direct",
+        "transport": "tcpmux",
+        "bbr": false,
+        "port": 44363,
+        "rtt_ms": 52.07,
+        "p95_ms": 57.533,
+        "jitter_ms": 0.749,
+        "loaded_p95_ms": 55.649,
+        "loaded_samples": 6,
+        "setup_ms": 158.114,
+        "upload_mbps": 39.464,
+        "download_mbps": 39.201,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 50.45
+      },
+      {
+        "name": "ws-direct",
+        "mode": "direct",
+        "transport": "ws",
+        "bbr": false,
+        "port": 59913,
+        "rtt_ms": 53.505,
+        "p95_ms": 57.59,
+        "jitter_ms": 3.345,
+        "loaded_p95_ms": 55.217,
+        "loaded_samples": 2,
+        "setup_ms": 211.335,
+        "upload_mbps": 146.068,
+        "download_mbps": 149.667,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 84.96
+      },
+      {
+        "name": "wss-direct",
+        "mode": "direct",
+        "transport": "wss",
+        "bbr": false,
+        "port": 36061,
+        "rtt_ms": 51.935,
+        "p95_ms": 119.221,
+        "jitter_ms": 0.384,
+        "loaded_p95_ms": 56.251,
+        "loaded_samples": 2,
+        "setup_ms": 212.498,
+        "upload_mbps": 142.685,
+        "download_mbps": 128.555,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 71.73
+      },
+      {
+        "name": "quic-direct",
+        "mode": "direct",
+        "transport": "quic",
+        "bbr": false,
+        "port": 56023,
+        "rtt_ms": 53.897,
+        "p95_ms": 58.595,
+        "jitter_ms": 0.462,
+        "loaded_p95_ms": 59.357,
+        "loaded_samples": 9,
+        "setup_ms": 161.045,
+        "upload_mbps": 24.72,
+        "download_mbps": 24.848,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 46.27
+      },
+      {
+        "name": "kcp-direct",
+        "mode": "direct",
+        "transport": "kcp",
+        "bbr": false,
+        "port": 51737,
+        "rtt_ms": 51.464,
+        "p95_ms": 52.418,
+        "jitter_ms": 0.194,
+        "loaded_p95_ms": 58.545,
+        "loaded_samples": 119,
+        "setup_ms": 218.911,
+        "upload_mbps": 0.684,
+        "download_mbps": 0.622,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          313974
+        ],
+        "download_test_bytes": [
+          451340
+        ],
+        "balanced_score": 42.79
+      },
+      {
+        "name": "quic-bbr-direct",
+        "mode": "direct",
+        "transport": "quic",
+        "bbr": true,
+        "port": 45649,
+        "rtt_ms": 53.868,
+        "p95_ms": 56.472,
+        "jitter_ms": 1.128,
+        "loaded_p95_ms": 97.049,
+        "loaded_samples": 11,
+        "setup_ms": 163.609,
+        "upload_mbps": 18.336,
+        "download_mbps": 17.29,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 41.31
+      },
+      {
+        "name": "tcp-reverse",
+        "mode": "reverse",
+        "transport": "tcp",
+        "bbr": false,
+        "port": 60445,
+        "rtt_ms": 57.103,
+        "p95_ms": 69.54,
+        "jitter_ms": 2.255,
+        "loaded_p95_ms": 55.729,
+        "loaded_samples": 2,
+        "setup_ms": 106.626,
+        "upload_mbps": 146.714,
+        "download_mbps": 154.145,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 81.66
+      },
+      {
+        "name": "tcpmux-reverse",
+        "mode": "reverse",
+        "transport": "tcpmux",
+        "bbr": false,
+        "port": 60213,
+        "rtt_ms": 52.759,
+        "p95_ms": 54.057,
+        "jitter_ms": 1.1,
+        "loaded_p95_ms": 66.43,
+        "loaded_samples": 6,
+        "setup_ms": 106.866,
+        "upload_mbps": 37.874,
+        "download_mbps": 37.669,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 50.21
+      },
+      {
+        "name": "ws-reverse",
+        "mode": "reverse",
+        "transport": "ws",
+        "bbr": false,
+        "port": 44473,
+        "rtt_ms": 53.077,
+        "p95_ms": 55.638,
+        "jitter_ms": 2.689,
+        "loaded_p95_ms": 53.45,
+        "loaded_samples": 2,
+        "setup_ms": 103.33,
+        "upload_mbps": 148.228,
+        "download_mbps": 153.717,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 87.33
+      },
+      {
+        "name": "wss-reverse",
+        "mode": "reverse",
+        "transport": "wss",
+        "bbr": false,
+        "port": 39497,
+        "rtt_ms": 52.512,
+        "p95_ms": 54.277,
+        "jitter_ms": 1.511,
+        "loaded_p95_ms": 54.829,
+        "loaded_samples": 2,
+        "setup_ms": 103.709,
+        "upload_mbps": 146.995,
+        "download_mbps": 149.251,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 89.49
+      },
+      {
+        "name": "quic-reverse",
+        "mode": "reverse",
+        "transport": "quic",
+        "bbr": false,
+        "port": 34753,
+        "rtt_ms": 53.154,
+        "p95_ms": 56.156,
+        "jitter_ms": 1.96,
+        "loaded_p95_ms": 70.5,
+        "loaded_samples": 9,
+        "setup_ms": 107.298,
+        "upload_mbps": 22.827,
+        "download_mbps": 24.965,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 41.54
+      },
+      {
+        "name": "kcp-reverse",
+        "mode": "reverse",
+        "transport": "kcp",
+        "bbr": false,
+        "port": 43215,
+        "rtt_ms": 53.101,
+        "p95_ms": 55.579,
+        "jitter_ms": 2.52,
+        "loaded_p95_ms": 57.824,
+        "loaded_samples": 82,
+        "setup_ms": 103.858,
+        "upload_mbps": 1.022,
+        "download_mbps": 0.644,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          202921
+        ],
+        "download_test_bytes": [
+          388198
+        ],
+        "balanced_score": 32.79
+      },
+      {
+        "name": "quic-bbr-reverse",
+        "mode": "reverse",
+        "transport": "quic",
+        "bbr": true,
+        "port": 34477,
+        "rtt_ms": 54.285,
+        "p95_ms": 58.785,
+        "jitter_ms": 3.556,
+        "loaded_p95_ms": 85.061,
+        "loaded_samples": 9,
+        "setup_ms": 137.405,
+        "upload_mbps": 23.077,
+        "download_mbps": 20.632,
+        "probe_success_pct": 100.0,
+        "round_success_pct": 100.0,
+        "error": null,
+        "repeats": 1,
+        "max_bytes_per_direction": 1048576,
+        "upload_test_bytes": [
+          1048576
+        ],
+        "download_test_bytes": [
+          1048576
+        ],
+        "balanced_score": 37.7
+      }
+    ],
+    "recommended": {
+      "balanced": "tcp-direct",
+      "speed": "ws-reverse",
+      "gaming": "kcp-direct",
+      "upload": "ws-reverse",
+      "download": "tcp-reverse",
+      "under_load": "tcpmux-direct"
+    },
+    "settings_hints": {
+      "balanced": {
+        "transport": "tcp",
+        "mode": "direct",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "speed": {
+        "transport": "ws",
+        "mode": "reverse",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "gaming": {
+        "transport": "kcp",
+        "mode": "direct",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "upload": {
+        "transport": "ws",
+        "mode": "reverse",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "download": {
+        "transport": "tcp",
+        "mode": "reverse",
+        "bbr": false,
+        "profile": "balanced"
+      },
+      "under_load": {
+        "transport": "tcpmux",
+        "mode": "direct",
+        "bbr": false,
+        "profile": "balanced"
+      }
+    },
+    "resource": {
+      "rss_kib_before": [
+        5804,
+        5784
+      ],
+      "rss_kib_after": [
+        7072,
+        6940
+      ],
+      "cpu_seconds": 1.7,
+      "elapsed_seconds": 40.339
+    }
+  }
+}

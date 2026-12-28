@@ -1,0 +1,1 @@
+{"implementation": "rust", "pps_limit": 25000, "mib_each_direction": 128.0, "upload_mbps": 241.01, "download_mbps": 267.28, "elapsed_s": 8.473, "bridge_cpu_seconds": 5.79, "core_cpu_seconds": 8.18, "bridge_rss_kib": [1224, 1240], "bridge_peak_kib": [1224, 1240], "core_rss_kib": [5744, 5932], "core_peak_kib": [5744, 5932]}

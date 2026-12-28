@@ -1,0 +1,13 @@
+{
+  "role": "listener",
+  "receive_ip": "10.77.1.10",
+  "source_ip": "10.77.1.10",
+  "peer_receive_ip": "10.77.2.20",
+  "peer_source_ip": "10.77.2.92",
+  "wire_port": 33991,
+  "peer_wire_port": 33992,
+  "shim_port": 33981,
+  "core_port": 33980,
+  "source_mode": "normal",
+  "peer_source_mode": "spoof"
+}

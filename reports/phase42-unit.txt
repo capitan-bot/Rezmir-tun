@@ -1,0 +1,25 @@
+warning: use of deprecated function `tokio_rustls::rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> src/control/mod.rs:119:76
+    |
+119 |         ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+    |                                                                            ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated function `tokio_rustls::rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> src/control/mod.rs:131:76
+    |
+131 |         ServerConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+    |                                                                            ^^^^^^^^^^^^^^^^
+
+warning: `rezmir-core` (lib) generated 2 warnings
+   Compiling rezmir-core v0.4.2 (/workspace/scratch/eeb73f900246/Rezmir-Phase4.2)
+    Finished `release` profile [optimized] target(s) in 21.74s
+     Running unittests src/main.rs (target/release/build/rezmir-core/65ead0266f4497a5/out/rezmir_core-65ead0266f4497a5)
+
+running 2 tests
+test transport::tuning_tests::profiles_bounded_and_congestion_enabled ... ok
+test framing_tests::framed_datagram_boundaries ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

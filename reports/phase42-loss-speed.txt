@@ -1,0 +1,13 @@
+after [1/6] quic-direct
+after [2/6] kcp-direct
+after [3/6] quic-bbr-direct
+after [4/6] quic-reverse
+after [5/6] kcp-reverse
+after [6/6] quic-bbr-reverse
+after quic-direct rtt 55.355 jitter 4.966 up 2.864 down 2.886 success 100.0 None
+after kcp-direct rtt 53.648 jitter 0.472 up 0.594 down 0.46 success 100.0 None
+after quic-bbr-direct rtt 53.104 jitter 2.257 up 29.417 down 29.683 success 100.0 None
+after quic-reverse rtt 51.95 jitter 0.972 up 2.918 down 2.853 success 100.0 None
+after kcp-reverse rtt 52.602 jitter 6.021 up 0.488 down 0.545 success 100.0 None
+after quic-bbr-reverse rtt 54.878 jitter 2.333 up 25.595 down 23.284 success 100.0 None
+after resource {'rss_kib_before': [5608, 5472], 'rss_kib_after': [7208, 6772], 'cpu_seconds': 2.6, 'elapsed_seconds': 46.519}

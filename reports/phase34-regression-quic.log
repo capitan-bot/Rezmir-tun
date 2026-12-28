@@ -1,0 +1,14 @@
+configuration and TLS files valid
+configuration and TLS files valid
+PASS quic direct-tcp
+PASS quic direct-udp
+PASS quic reverse-tcp
+PASS quic reverse-udp
+PASS concurrent quic direct-tcp
+PASS concurrent quic reverse-tcp
+RSS after traffic: VmRSS:	    5604 kB VmRSS:	    5536 kB
+PASS reconnect quic direct-tcp
+PASS reconnect quic direct-udp
+PASS reconnect quic reverse-tcp
+PASS reconnect quic reverse-udp
+PASS invalid config

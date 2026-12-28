@@ -1,0 +1,3 @@
+profile old 8 short connections median ms 912.3 max ms 948.88 all connected
+profile balanced 8 short connections median ms 4.06 max ms 6.1 all connected
+Observed median change -99.55 percent (local synthetic burst)

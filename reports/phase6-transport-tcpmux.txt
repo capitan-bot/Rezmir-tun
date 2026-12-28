@@ -1,0 +1,14 @@
+configuration and TLS files valid
+configuration and TLS files valid
+PASS tcpmux direct-tcp
+PASS tcpmux direct-udp
+PASS tcpmux reverse-tcp
+PASS tcpmux reverse-udp
+PASS concurrent tcpmux direct-tcp
+PASS concurrent tcpmux reverse-tcp
+RSS after traffic: VmRSS:	    4884 kB VmRSS:	    4944 kB
+PASS reconnect tcpmux direct-tcp
+PASS reconnect tcpmux direct-udp
+PASS reconnect tcpmux reverse-tcp
+PASS reconnect tcpmux reverse-udp
+PASS invalid config

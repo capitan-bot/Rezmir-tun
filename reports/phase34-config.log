@@ -1,0 +1,23 @@
+Generated isolated private lab config: double direct
+PASS Rust check pair double direct
+Generated isolated private lab config: double reverse
+PASS Rust check pair double reverse
+Generated isolated private lab config: entry-only direct
+PASS Rust check pair entry-only direct
+Generated isolated private lab config: entry-only reverse
+PASS Rust check pair entry-only reverse
+Generated isolated private lab config: exit-only direct
+PASS Rust check pair exit-only direct
+Generated isolated private lab config: exit-only reverse
+PASS Rust check pair exit-only reverse
+Generated isolated private lab config: normal direct
+PASS Rust check pair normal direct
+Generated isolated private lab config: normal reverse
+PASS Rust check pair normal reverse
+PASS reject public source
+PASS reject source mismatch
+PASS reject rate zero
+PASS reject rate excess
+PASS reject unknown field
+PASS reject peer overlap
+PASS reject publicly readable key

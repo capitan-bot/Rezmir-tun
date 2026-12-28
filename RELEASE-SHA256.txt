@@ -1,0 +1,1 @@
+57630781fc91e912f3f65a520a3360d1b0cec550fd19628ed244c1c7e0bcd83d  rezmir-0.6.0-linux-x86_64.tar.gz

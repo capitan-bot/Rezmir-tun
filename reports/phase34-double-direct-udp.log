@@ -1,0 +1,5 @@
+PASS spoof source IPs not explicitly assigned to lab interfaces
+PASS actual raw IPv4: receiver observed non-assigned interface source 10.77.2.92
+PASS directional HMAC, replay and tamper rejection
+PASS paired data rust double direct udp entry source spoof exit source spoof core RSS VmRSS:	    5084 kB VmRSS:	    5260 kB bridge RSS VmRSS:	    1220 kB VmRSS:	    1236 kB
+PASS normal sides have no CAP_NET_RAW

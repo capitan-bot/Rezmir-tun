@@ -1,0 +1,4 @@
+Chromium browser test attempted with Playwright, blocked by missing /usr/lib/chromium/chromium executable.
+No visual screenshots or browser interaction were verified in this environment.
+HTML parser and JS syntax checks passed for actual panel and standalone demo.
+The optional tests/phase5_browser.cjs remains available for a machine with Chromium and Playwright installed.

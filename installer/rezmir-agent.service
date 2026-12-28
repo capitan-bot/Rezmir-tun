@@ -1,0 +1,23 @@
+[Unit]
+Description=Rezmir management agent and managed core
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=rezmir-agent
+Group=rezmir-agent
+ExecStart=/opt/rezmir/current/rezmir-agent run /var/lib/rezmir-agent /opt/rezmir/current/rezmir-core /etc/rezmir-agent/tls
+Restart=on-failure
+RestartSec=10
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/rezmir-agent
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+KillMode=control-group
+LimitNOFILE=8192
+[Install]
+WantedBy=multi-user.target

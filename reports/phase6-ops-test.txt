@@ -1,0 +1,7 @@
+PASS verified TLS installer health check, authenticated operations, automatic initial daily backup
+PASS host telemetry correctly unavailable on loopback-only test environment
+PASS real TCP traffic through primary, standby switch, return to primary; stale revision rejected
+PASS backup retention, schedule, private permissions, read, path traversal rejection
+PASS Telegram with MOCK receipt only: test-before-enable, redaction, invalid token rejection, delete credentials
+PASS failed MOCK Telegram transport does not enable alerts
+PASS operations settings/backup and pair persistence after restart

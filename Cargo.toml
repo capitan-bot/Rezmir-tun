@@ -1,0 +1,27 @@
+[package]
+name = "rezmir-core"
+version = "0.6.0"
+edition = "2021"
+rust-version = "1.85"
+
+[dependencies]
+tokio = { version = "1.43", features = ["rt-multi-thread","macros","net","io-util","sync","time","signal"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring","tls12"] }
+rustls-pemfile = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+futures = "0.3"
+tokio-util = { version = "0.7", features = ["compat"] }
+async-tungstenite = { version = "0.35", default-features = false, features = ["futures-03-sink","handshake"] }
+ws_stream_tungstenite = "0.16.1"
+yamux = "0.14.1"
+quinn = { version = "0.11.12", default-features = false, features = ["runtime-tokio","rustls-ring"] }
+tokio_kcp = "0.9.8"
+ring = "0.17.14"
+libc = "0.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

@@ -1,0 +1,26 @@
+warning: use of deprecated function `tokio_rustls::rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> src/control/mod.rs:119:76
+    |
+119 |         ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+    |                                                                            ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated function `tokio_rustls::rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> src/control/mod.rs:131:76
+    |
+131 |         ServerConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+    |                                                                            ^^^^^^^^^^^^^^^^
+
+warning: `rezmir-core` (lib) generated 2 warnings
+   Compiling rezmir-core v0.6.0 (/workspace/scratch/eeb73f900246/Rezmir-Phase6)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.97s
+     Running unittests src/bin/rezmir-panel.rs (target/debug/build/rezmir-core/321d1006a38adab9/out/rezmir_panel-321d1006a38adab9)
+
+running 3 tests
+test ops::tests::schedules_and_names ... ok
+test ops::tests::telegram_no_injection_and_confirmed_receipt ... ok
+test ops::tests::history_rate_reset_and_debounced_alerts ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

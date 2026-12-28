@@ -1,0 +1,6 @@
+Created private pair configs. Transfer each side separately. No live network test performed.
+PASS paired secure config direct
+Created private pair configs. Transfer each side separately. No live network test performed.
+PASS paired secure config reverse
+PASS invalid wire port rejected
+PASS authenticated source observation 127.0.0.2

@@ -1,0 +1,17 @@
+Local loopback integration result — Phase 1
+Rust 1.101.0, Linux x86_64
+4 rules (4 sessions each), TLS 1.3, loopback echo targets
+RSS sampled after traffic. Limited test only; no capacity, Internet, censorship, or production claim.
+configuration and TLS files valid
+configuration and TLS files valid
+PASS direct-tcp
+PASS direct-udp
+PASS reverse-tcp
+PASS reverse-udp
+PASS unauthenticated link rejected
+RSS after traffic: VmRSS:	    3772 kB VmRSS:	    3652 kB
+PASS reconnect direct-tcp
+PASS reconnect direct-udp
+PASS reconnect reverse-tcp
+PASS reconnect reverse-udp
+PASS invalid config

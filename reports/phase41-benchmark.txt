@@ -1,0 +1,32 @@
+PASS responder rejects wrong key
+Run 1/14: tcp-direct
+Run 2/14: tcpmux-direct
+Run 3/14: ws-direct
+Run 4/14: wss-direct
+Run 5/14: quic-direct
+Run 6/14: kcp-direct
+Run 7/14: quic-bbr-direct
+Run 8/14: tcp-reverse
+Run 9/14: tcpmux-reverse
+Run 10/14: ws-reverse
+Run 11/14: wss-reverse
+Run 12/14: quic-reverse
+Run 13/14: kcp-reverse
+Run 14/14: quic-bbr-reverse
+RESULT tcp-direct RTT 0.65 jitter 0.93 up 3179.319 down 3113.358 success 100.0 loaded_p95 0.489 udp_success 100.0 None
+RESULT tcpmux-direct RTT 0.55 jitter 0.037 up 1236.561 down 995.441 success 100.0 loaded_p95 1.544 udp_success 100.0 None
+RESULT ws-direct RTT 0.426 jitter 0.023 up 1877.177 down 2795.062 success 100.0 loaded_p95 0.777 udp_success 100.0 None
+RESULT wss-direct RTT 0.56 jitter 0.062 up 2192.41 down 2269.235 success 100.0 loaded_p95 0.583 udp_success 100.0 None
+RESULT quic-direct RTT 0.661 jitter 0.08 up 1419.264 down 1347.775 success 100.0 loaded_p95 0.426 udp_success 100.0 None
+RESULT kcp-direct RTT 0.539 jitter 0.041 up 2.195 down 2.378 success 100.0 loaded_p95 3.018 udp_success 100.0 None
+RESULT quic-bbr-direct RTT 0.631 jitter 0.137 up 1705.498 down 512.63 success 100.0 loaded_p95 None udp_success 100.0 None
+RESULT tcp-reverse RTT 0.499 jitter 0.07 up 2564.288 down 2433.266 success 100.0 loaded_p95 0.525 udp_success 100.0 None
+RESULT tcpmux-reverse RTT 0.445 jitter 0.193 up 1281.313 down 369.738 success 100.0 loaded_p95 0.951 udp_success 100.0 None
+RESULT ws-reverse RTT 0.539 jitter 0.052 up 1039.507 down 1933.659 success 100.0 loaded_p95 2.063 udp_success 100.0 None
+RESULT wss-reverse RTT 0.462 jitter 0.084 up 2202.349 down 2300.447 success 100.0 loaded_p95 0.443 udp_success 100.0 None
+RESULT quic-reverse RTT 0.715 jitter 0.424 up 1645.826 down 1241.15 success 100.0 loaded_p95 0.46 udp_success 100.0 None
+RESULT kcp-reverse RTT 0.598 jitter 0.192 up 1.546 down 2.379 success 100.0 loaded_p95 2.144 udp_success 100.0 None
+RESULT quic-bbr-reverse RTT 0.699 jitter 0.124 up 1836.332 down 349.746 success 100.0 loaded_p95 0.477 udp_success 100.0 None
+RECOMMENDED {'balanced': 'ws-direct', 'speed': 'tcp-direct', 'gaming': 'tcpmux-direct', 'upload': 'tcp-direct', 'download': 'tcp-direct', 'under_load': 'kcp-reverse'}
+PASS unavailable path excluded
+PASS 14 direct/reverse variants

@@ -1,0 +1,27 @@
+{
+  "role": "entry",
+  "ca": "/etc/rezmir/tls/ca.pem",
+  "cert": "/etc/rezmir/tls/cert.pem",
+  "key": "/etc/rezmir/tls/key.pem",
+  "rules": [
+    {
+      "name": "tcp-main",
+      "mode": "reverse",
+      "protocol": "tcp",
+      "link": "0.0.0.0:3080",
+      "user_listen": "0.0.0.0:443",
+      "max_sessions": 32,
+      "transport": "wss"
+    },
+    {
+      "name": "udp-demo",
+      "mode": "direct",
+      "protocol": "udp",
+      "link": "198.51.100.20:3081",
+      "user_listen": "0.0.0.0:1194",
+      "max_sessions": 16,
+      "transport": "quic",
+      "bbr": true
+    }
+  ]
+}

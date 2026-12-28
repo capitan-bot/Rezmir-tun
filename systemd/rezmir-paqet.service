@@ -1,0 +1,23 @@
+[Unit]
+Description=Rezmir external Paqet carrier (official upstream binary)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=rezmir-paqet
+Group=rezmir-paqet
+ExecStart=/usr/local/bin/paqet run -c /etc/rezmir/paqet.yaml
+Restart=on-failure
+RestartSec=5
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+configuration and TLS files valid
+configuration and TLS files valid
+PASS direct-tcp
+PASS direct-udp
+PASS reverse-tcp
+PASS reverse-udp
+PASS unauthenticated link rejected
+RSS after traffic: VmRSS:	    4876 kB VmRSS:	    4700 kB
+PASS reconnect direct-tcp
+PASS reconnect direct-udp
+PASS reconnect reverse-tcp
+PASS reconnect reverse-udp
+PASS invalid config

@@ -1,0 +1,10 @@
+{
+  "entry": {
+    "transport": "bridge_quic",
+    "link": "127.0.0.1:33980"
+  },
+  "exit": {
+    "transport": "bridge_quic",
+    "link": "127.0.0.1:33982"
+  }
+}

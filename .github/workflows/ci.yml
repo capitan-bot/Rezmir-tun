@@ -1,0 +1,25 @@
+name: Rezmir Phase 6 CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - run: cargo build --release --locked
+      - run: cargo test --release --locked --bin rezmir-spoof-bridge
+      - run: cargo test --release --locked --bin rezmir-core
+      - run: python3 tests/rust_bridge_config.py target/release/rezmir-spoof-bridge
+      - run: ./scripts/test-all.sh
+      - run: python3 tests/local.py
+      - run: python3 tests/control_plane.py
+      - run: python3 tests/bench_integration.py
+      - run: python3 tests/bench_dashboard.py
+      - run: cargo test --locked --bin rezmir-panel
+      - run: bash tests/phase6_installer.sh
+      - run: python3 tests/phase5_panel.py
+      - run: python3 tests/phase6_ops.py
+      - run: node --check assets/panel/app.js
+      - run: node tests/phase6_ui.cjs

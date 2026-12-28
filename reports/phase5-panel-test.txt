@@ -1,0 +1,4 @@
+PASS authenticated paired creation and credential-free settings backup
+PASS pause/resume/edit/restart/restore, reject stale revision and bad node without mutation
+PASS persisted pair registry after restart
+PASS delete and bounded audit

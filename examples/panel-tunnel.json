@@ -1,0 +1,15 @@
+{
+  "entry": "REPLACE_ENTRY_ID",
+  "exit": "REPLACE_EXIT_ID",
+  "name": "iran-germany",
+  "mode": "reverse",
+  "protocol": "tcp",
+  "transport": "wss",
+  "user_listen": "0.0.0.0:443",
+  "link_listen": "0.0.0.0:3080",
+  "link_dial": "192.0.2.10:3080",
+  "target": "127.0.0.1:9443",
+  "max_sessions": 16,
+  "profile": "balanced",
+  "bbr": false
+}

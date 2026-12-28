@@ -1,0 +1,20 @@
+[Unit]
+Description=Rezmir central TLS management panel
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=rezmir-panel
+Group=rezmir-panel
+ExecStart=/usr/local/bin/rezmir-panel serve /etc/rezmir-panel/panel.json
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/rezmir-panel
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+LimitNOFILE=4096
+[Install]
+WantedBy=multi-user.target

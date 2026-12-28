@@ -1,0 +1,58 @@
+before [1/14] tcp-direct
+before [2/14] tcpmux-direct
+before [3/14] ws-direct
+before [4/14] wss-direct
+before [5/14] quic-direct
+before [6/14] kcp-direct
+before [7/14] quic-bbr-direct
+before [8/14] tcp-reverse
+before [9/14] tcpmux-reverse
+before [10/14] ws-reverse
+before [11/14] wss-reverse
+before [12/14] quic-reverse
+before [13/14] kcp-reverse
+before [14/14] quic-bbr-reverse
+before tcp-direct rtt 52.856 jitter 6.965 up 139.386 down 148.563 success 100.0 None
+before tcpmux-direct rtt 53.1 jitter 1.012 up 17.106 down 19.781 success 100.0 None
+before ws-direct rtt 54.522 jitter 1.716 up 145.766 down 147.197 success 100.0 None
+before wss-direct rtt 53.099 jitter 1.342 up 153.836 down 152.687 success 100.0 None
+before quic-direct rtt 52.214 jitter 0.867 up 15.305 down 15.213 success 100.0 None
+before kcp-direct rtt 53.346 jitter 1.576 up 0.744 down 1.248 success 100.0 None
+before quic-bbr-direct rtt 51.516 jitter 0.177 up 17.578 down 11.418 success 100.0 None
+before tcp-reverse rtt 51.85 jitter 0.345 up 144.506 down 151.336 success 100.0 None
+before tcpmux-reverse rtt 52.108 jitter 1.191 up 20.083 down 20.054 success 100.0 None
+before ws-reverse rtt 52.184 jitter 0.388 up 141.021 down 147.974 success 100.0 None
+before wss-reverse rtt 51.87 jitter 0.662 up 151.098 down 156.015 success 100.0 None
+before quic-reverse rtt 52.921 jitter 2.374 up 15.228 down 14.064 success 100.0 None
+before kcp-reverse rtt 52.175 jitter 0.352 up 1.146 down 1.209 success 100.0 None
+before quic-bbr-reverse rtt 52.272 jitter 1.013 up 12.799 down 12.066 success 100.0 None
+before resource {'rss_kib_before': [5796, 5796], 'rss_kib_after': [7024, 6840], 'cpu_seconds': 1.46, 'elapsed_seconds': 37.7}
+after [1/14] tcp-direct
+after [2/14] tcpmux-direct
+after [3/14] ws-direct
+after [4/14] wss-direct
+after [5/14] quic-direct
+after [6/14] kcp-direct
+after [7/14] quic-bbr-direct
+after [8/14] tcp-reverse
+after [9/14] tcpmux-reverse
+after [10/14] ws-reverse
+after [11/14] wss-reverse
+after [12/14] quic-reverse
+after [13/14] kcp-reverse
+after [14/14] quic-bbr-reverse
+after tcp-direct rtt 51.631 jitter 1.137 up 146.163 down 144.499 success 100.0 None
+after tcpmux-direct rtt 52.07 jitter 0.749 up 39.464 down 39.201 success 100.0 None
+after ws-direct rtt 53.505 jitter 3.345 up 146.068 down 149.667 success 100.0 None
+after wss-direct rtt 51.935 jitter 0.384 up 142.685 down 128.555 success 100.0 None
+after quic-direct rtt 53.897 jitter 0.462 up 24.72 down 24.848 success 100.0 None
+after kcp-direct rtt 51.464 jitter 0.194 up 0.684 down 0.622 success 100.0 None
+after quic-bbr-direct rtt 53.868 jitter 1.128 up 18.336 down 17.29 success 100.0 None
+after tcp-reverse rtt 57.103 jitter 2.255 up 146.714 down 154.145 success 100.0 None
+after tcpmux-reverse rtt 52.759 jitter 1.1 up 37.874 down 37.669 success 100.0 None
+after ws-reverse rtt 53.077 jitter 2.689 up 148.228 down 153.717 success 100.0 None
+after wss-reverse rtt 52.512 jitter 1.511 up 146.995 down 149.251 success 100.0 None
+after quic-reverse rtt 53.154 jitter 1.96 up 22.827 down 24.965 success 100.0 None
+after kcp-reverse rtt 53.101 jitter 2.52 up 1.022 down 0.644 success 100.0 None
+after quic-bbr-reverse rtt 54.285 jitter 3.556 up 23.077 down 20.632 success 100.0 None
+after resource {'rss_kib_before': [5804, 5784], 'rss_kib_after': [7072, 6940], 'cpu_seconds': 1.7, 'elapsed_seconds': 40.339}

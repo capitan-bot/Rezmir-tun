@@ -1,0 +1,22 @@
+configuration and TLS files valid
+configuration and TLS files valid
+PASS primary direct tcp
+PASS cut + fallback direct tcp
+PASS recovery + failback direct tcp RSS VmRSS:	    5220 kB VmRSS:	    5292 kB
+configuration and TLS files valid
+configuration and TLS files valid
+PASS primary direct udp
+PASS cut + fallback direct udp
+PASS recovery + failback direct udp RSS VmRSS:	    5268 kB VmRSS:	    5500 kB
+configuration and TLS files valid
+configuration and TLS files valid
+PASS primary reverse tcp
+PASS cut + fallback reverse tcp
+PASS recovery + failback reverse tcp RSS VmRSS:	    5592 kB VmRSS:	    5452 kB
+configuration and TLS files valid
+configuration and TLS files valid
+PASS primary reverse udp
+PASS cut + fallback reverse udp
+PASS recovery + failback reverse udp RSS VmRSS:	    5688 kB VmRSS:	    5556 kB
+Local bind accepted (not proof of end-to-end reachability or IP spoofing)
+PASS source bind valid / unassigned rejected

@@ -1,0 +1,103 @@
+Rezmir Core 0.2.0 | local integration | Linux x86_64, Rust 1.101.0
+Each carrier: 4 rules, up to 4 sessions/rule; 3 concurrent TCP flows; restart Exit.
+RSS sampled after traffic, not peak. QUIC test used BBR. No WAN, censorship or load certification.
+
+=== tcp ===
+PASS tcp direct-tcp
+PASS tcp direct-udp
+PASS tcp reverse-tcp
+PASS tcp reverse-udp
+PASS unauthenticated link rejected
+PASS concurrent tcp direct-tcp
+PASS concurrent tcp reverse-tcp
+RSS after traffic: VmRSS:	    4720 kB VmRSS:	    4640 kB
+PASS reconnect tcp direct-tcp
+PASS reconnect tcp direct-udp
+PASS reconnect tcp reverse-tcp
+PASS reconnect tcp reverse-udp
+PASS invalid config
+
+=== tcpmux ===
+PASS tcpmux direct-tcp
+PASS tcpmux direct-udp
+PASS tcpmux reverse-tcp
+PASS tcpmux reverse-udp
+PASS concurrent tcpmux direct-tcp
+PASS concurrent tcpmux reverse-tcp
+RSS after traffic: VmRSS:	    4736 kB VmRSS:	    4784 kB
+PASS reconnect tcpmux direct-tcp
+PASS reconnect tcpmux direct-udp
+PASS reconnect tcpmux reverse-tcp
+PASS reconnect tcpmux reverse-udp
+PASS invalid config
+
+=== ws ===
+PASS ws direct-tcp
+PASS ws direct-udp
+PASS ws reverse-tcp
+PASS ws reverse-udp
+PASS concurrent ws direct-tcp
+PASS concurrent ws reverse-tcp
+RSS after traffic: VmRSS:	    5008 kB VmRSS:	    4908 kB
+PASS reconnect ws direct-tcp
+PASS reconnect ws direct-udp
+PASS reconnect ws reverse-tcp
+PASS reconnect ws reverse-udp
+PASS invalid config
+
+=== wss ===
+PASS wss direct-tcp
+PASS wss direct-udp
+PASS wss reverse-tcp
+PASS wss reverse-udp
+PASS concurrent wss direct-tcp
+PASS concurrent wss reverse-tcp
+RSS after traffic: VmRSS:	    4972 kB VmRSS:	    4964 kB
+PASS reconnect wss direct-tcp
+PASS reconnect wss direct-udp
+PASS reconnect wss reverse-tcp
+PASS reconnect wss reverse-udp
+PASS invalid config
+
+=== quic ===
+PASS quic direct-tcp
+PASS quic direct-udp
+PASS quic reverse-tcp
+PASS quic reverse-udp
+PASS concurrent quic direct-tcp
+PASS concurrent quic reverse-tcp
+RSS after traffic: VmRSS:	    5400 kB VmRSS:	    5348 kB
+PASS reconnect quic direct-tcp
+PASS reconnect quic direct-udp
+PASS reconnect quic reverse-tcp
+PASS reconnect quic reverse-udp
+PASS invalid config
+
+=== kcp ===
+PASS kcp direct-tcp
+PASS kcp direct-udp
+PASS kcp reverse-tcp
+PASS kcp reverse-udp
+PASS concurrent kcp direct-tcp
+PASS concurrent kcp reverse-tcp
+RSS after traffic: VmRSS:	    5780 kB VmRSS:	    5832 kB
+PASS reconnect kcp direct-tcp
+PASS reconnect kcp direct-udp
+PASS reconnect kcp reverse-tcp
+PASS reconnect kcp reverse-udp
+PASS invalid config
+
+=== Phase 1 config compatibility ===
+configuration and TLS files valid
+configuration and TLS files valid
+PASS direct-tcp
+PASS direct-udp
+PASS reverse-tcp
+PASS reverse-udp
+PASS unauthenticated link rejected
+RSS after traffic: VmRSS:	    4652 kB VmRSS:	    4504 kB
+PASS reconnect direct-tcp
+PASS reconnect direct-udp
+PASS reconnect reverse-tcp
+PASS reconnect reverse-udp
+PASS invalid config
