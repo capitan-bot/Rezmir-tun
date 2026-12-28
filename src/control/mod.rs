@@ -350,6 +350,20 @@ pub struct Desired {
 }
 #[derive(Clone, Serialize, Deserialize, Debug, Default)]
 #[serde(deny_unknown_fields)]
+pub struct RuleMetrics {
+    pub upload_bytes: u64,
+    pub download_bytes: u64,
+    pub active: u64,
+    pub setup_ms: u64,
+}
+#[derive(Clone, Serialize, Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct RuleSample {
+    pub sampled_unix: u64,
+    pub rules: std::collections::BTreeMap<String, RuleMetrics>,
+}
+#[derive(Clone, Serialize, Deserialize, Debug, Default)]
+#[serde(deny_unknown_fields)]
 pub struct Telemetry {
     pub load1: f64,
     pub memory_total_kib: u64,
@@ -360,6 +374,8 @@ pub struct Telemetry {
     pub host_rx_bytes: Option<u64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub host_tx_bytes: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rule_sample: Option<RuleSample>,
     pub error: Option<String>,
 }
 pub fn valid_rules(rules: &[Value], role: &Role) -> Result<()> {

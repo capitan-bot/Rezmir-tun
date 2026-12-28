@@ -1,3 +1,5 @@
+#[path = "panel_groups/mod.rs"]
+mod groups;
 #[path = "panel_ops/mod.rs"]
 mod ops;
 use anyhow::{bail, ensure, Context, Result};
@@ -44,6 +46,8 @@ struct Node {
     desired: Desired,
     #[serde(default)]
     paused: Vec<Value>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    endpoint: Option<groups::Endpoint>,
 }
 #[derive(Clone, Serialize, Deserialize, Default)]
 struct Db {
@@ -63,6 +67,8 @@ struct Pair {
     entry: String,
     exit: String,
     name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    group: Option<groups::Tag>,
 }
 #[derive(Clone, Serialize, Deserialize)]
 struct Audit {
@@ -77,6 +83,8 @@ struct BackupNode {
     enabled: bool,
     rules: Vec<Value>,
     paused: Vec<Value>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    endpoint: Option<groups::Endpoint>,
 }
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -173,7 +181,7 @@ fn slots() -> u64 {
     16
 }
 fn view(n: &Node) -> Value {
-    json!({"id":n.id,"name":n.name,"role":n.role,"online":!n.revoked&&n.last_seen!=0&&now().saturating_sub(n.last_seen)<45,"revoked":n.revoked,"last_seen":n.last_seen,"telemetry":n.telemetry,"desired_revision":n.desired.revision,"enabled":n.desired.enabled,"rule_count":n.desired.rules.len()})
+    json!({"id":n.id,"name":n.name,"role":n.role,"online":!n.revoked&&n.last_seen!=0&&now().saturating_sub(n.last_seen)<45,"revoked":n.revoked,"last_seen":n.last_seen,"telemetry":n.telemetry,"desired_revision":n.desired.revision,"enabled":n.desired.enabled,"rule_count":n.desired.rules.len(),"endpoint":n.endpoint})
 }
 fn parse<T: for<'a> Deserialize<'a>>(v: Value) -> Result<T> {
     Ok(serde_json::from_value(v)?)
@@ -320,6 +328,7 @@ fn put_pair(db: &mut Db, a: TunnelReq) -> Result<String> {
             entry: a.entry,
             exit: a.exit,
             name: a.name,
+            group: None,
         },
     );
     Ok(id)
@@ -396,6 +405,7 @@ fn backup_of(db: &Db) -> Backup {
                 enabled: n.desired.enabled,
                 rules: n.desired.rules.clone(),
                 paused: n.paused.clone(),
+                endpoint: n.endpoint.clone(),
             })
             .collect(),
         pairs: db
@@ -422,6 +432,10 @@ fn restore_config(db: &mut Db, backup: Backup) -> Result<()> {
         n.desired.rules = item.rules;
         n.paused = item.paused;
         n.desired.enabled = item.enabled;
+        if let Some(ep) = &item.endpoint {
+            groups::validate_endpoint(ep)?;
+        }
+        n.endpoint = item.endpoint;
         bump(n)?;
     }
     let mut pairs = BTreeMap::new();
@@ -440,6 +454,7 @@ fn restore_config(db: &mut Db, backup: Backup) -> Result<()> {
         ensure!(pairs.insert(p.id.clone(), p).is_none(), "duplicate pair ID");
     }
     db.pairs = pairs;
+    groups::validate_tags(db)?;
     Ok(())
 }
 
@@ -474,6 +489,12 @@ impl App {
             .db
             .lock()
             .map_err(|_| anyhow::anyhow!("state poisoned"))?;
+        if r.path.starts_with("/api/v1/admin/groups/") {
+            return match groups::handle(self, &mut db, r) {
+                Ok(v) => Ok(v),
+                Err(e) => Ok((400, error(&e.to_string()))),
+            };
+        }
         match (r.method.as_str(), r.path.as_str()) {
             ("POST", "/api/v1/admin/invites") => {
                 let a: InviteReq = parse(r.body)?;
@@ -542,6 +563,7 @@ impl App {
                     telemetry: Telemetry::default(),
                     desired: Desired::default(),
                     paused: Vec::new(),
+                    endpoint: None,
                 };
                 next.nodes.insert(id.clone(), n);
                 self.save(&mut db, next, &r.path)?;
@@ -558,7 +580,12 @@ impl App {
                 ensure!(
                     a.telemetry.load1.is_finite()
                         && a.telemetry.load1 >= 0.0
-                        && a.telemetry.error.as_ref().is_none_or(|x| x.len() <= 512),
+                        && a.telemetry.error.as_ref().is_none_or(|x| x.len() <= 512)
+                        && a.telemetry
+                            .rule_sample
+                            .as_ref()
+                            .is_none_or(|s| s.rules.len() <= 64
+                                && s.rules.keys().all(|n| n.len() <= 64 && !n.is_empty())),
                     "invalid telemetry"
                 );
                 n.last_seen = now();
@@ -628,7 +655,7 @@ impl App {
                     .collect();
                 Ok((
                     200,
-                    json!({"nodes":nodes,"pairs":db.pairs.values().collect::<Vec<_>>(),"revision":db.revision,"audit":db.audit,"version":env!("CARGO_PKG_VERSION")}),
+                    json!({"nodes":nodes,"pairs":db.pairs.values().collect::<Vec<_>>(),"groups":groups::list(&db),"revision":db.revision,"audit":db.audit,"version":env!("CARGO_PKG_VERSION")}),
                 ))
             }
             ("GET", "/api/v1/admin/backup") => {
@@ -653,6 +680,12 @@ impl App {
             }
             ("POST", "/api/v1/admin/tunnel") => {
                 let a: TunnelReq = parse(r.body)?;
+                ensure!(
+                    a.id.as_ref()
+                        .and_then(|id| db.pairs.get(id))
+                        .is_none_or(|p| p.group.is_none()),
+                    "group member; use group API"
+                );
                 let mut next = db.clone();
                 let id = put_pair(&mut next, a)?;
                 self.save(&mut db, next, &r.path)?;
@@ -671,6 +704,10 @@ impl App {
             }
             ("POST", "/api/v1/admin/tunnel-action") => {
                 let a: PairAction = parse(r.body)?;
+                ensure!(
+                    db.pairs.get(&a.id).is_none_or(|p| p.group.is_none()),
+                    "group member; use group API"
+                );
                 let mut next = db.clone();
                 pair_action(&mut next, &a.id, &a.action)?;
                 self.save(

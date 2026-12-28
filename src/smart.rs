@@ -118,17 +118,52 @@ struct PathStatus {
     last_failure_unix: Option<u64>,
 }
 #[derive(Default, Serialize)]
+pub struct Counters {
+    pub upload_bytes: std::sync::atomic::AtomicU64,
+    pub download_bytes: std::sync::atomic::AtomicU64,
+    pub active: std::sync::atomic::AtomicU64,
+    pub setup_ms: std::sync::atomic::AtomicU64,
+}
+impl Counters {
+    pub fn session(self: &Arc<Self>, elapsed: Duration) -> SessionGuard {
+        self.setup_ms.store(
+            elapsed.as_millis().min(u64::MAX as u128) as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
+        self.active
+            .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        SessionGuard(self.clone())
+    }
+}
+fn serialize_counters<S: serde::Serializer>(
+    c: &Arc<Counters>,
+    s: S,
+) -> std::result::Result<S::Ok, S::Error> {
+    c.as_ref().serialize(s)
+}
+pub struct SessionGuard(Arc<Counters>);
+impl Drop for SessionGuard {
+    fn drop(&mut self) {
+        self.0
+            .active
+            .fetch_sub(1, std::sync::atomic::Ordering::Relaxed);
+    }
+}
+#[derive(Default, Serialize)]
 struct RuleStatus {
+    #[serde(serialize_with = "serialize_counters")]
+    counters: Arc<Counters>,
     selected: Option<String>,
     paths: HashMap<String, PathStatus>,
 }
 #[derive(Clone, Default)]
 pub struct State(Arc<std::sync::Mutex<HashMap<String, RuleStatus>>>);
 impl State {
-    fn init(&self, name: &str, paths: &[Path]) {
+    fn init(&self, name: &str, paths: &[Path], counters: Arc<Counters>) {
         self.0.lock().unwrap().insert(
             name.into(),
             RuleStatus {
+                counters,
                 selected: None,
                 paths: paths
                     .iter()
@@ -201,6 +236,7 @@ struct Inner {
     paths: Vec<Path>,
     retry: Duration,
     state: State,
+    counters: Arc<Counters>,
 }
 #[derive(Clone)]
 pub struct Group(Arc<Inner>);
@@ -242,13 +278,18 @@ impl Group {
                 cooldown: std::sync::Mutex::new(None),
             });
         }
-        state.init(&r.name, &paths);
+        let counters = Arc::new(Counters::default());
+        state.init(&r.name, &paths, counters.clone());
         Ok(Self(Arc::new(Inner {
             name: r.name.clone(),
             paths,
             retry: Duration::from_secs(r.retry_primary_secs),
             state,
+            counters,
         })))
+    }
+    pub fn counters(&self) -> Arc<Counters> {
+        self.0.counters.clone()
     }
     pub async fn acquire(&self) -> Result<Link> {
         let g = &self.0;

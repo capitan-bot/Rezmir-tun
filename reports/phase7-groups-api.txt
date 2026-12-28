@@ -1,0 +1,2 @@
+PASS atomic multi-port TCP+UDP creation, conflict, stale revision, unsupported transport and child mutation rejection
+PASS group lifecycle, edit, typed confirmation, backup/restore and persistence

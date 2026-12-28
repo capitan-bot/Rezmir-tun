@@ -38,7 +38,7 @@ with tempfile.TemporaryDirectory() as d:
         finally: conn.close()
     def nodes(): return {n['name']:n for n in rpc('GET','/api/v1/admin/nodes')['nodes']}
     try:
-        p=start(PANEL,'serve',mg/'panel.json'); wait(lambda:rpc('GET','/health')['ok']); assert rpc('GET','/health')['version']=='0.6.0'; print('PASS TLS 1.3 health and version 0.6.0',flush=True)
+        p=start(PANEL,'serve',mg/'panel.json'); wait(lambda:rpc('GET','/health')['ok']); assert rpc('GET','/health')['version']=='0.7.0'; print('PASS TLS 1.3 health and version 0.7.0',flush=True)
         rpc('GET','/api/v1/admin/nodes',key='wrong',expected=401)
         try:
             conn=http.client.HTTPSConnection('127.0.0.1',pp,timeout=3); conn.request('GET','/health'); raise AssertionError('untrusted certificate accepted')
@@ -76,6 +76,12 @@ with tempfile.TemporaryDirectory() as d:
                 c.sendall(b'rezmir-phase4'); return c.recv(64)==b'rezmir-phase4'
         wait(lambda:all(n['telemetry']['core_running'] and n['telemetry']['applied_revision']==1 for n in nodes().values())); wait(live)
         print('PASS panel provisions both cores and TCP reverse echo',flush=True)
+        def counted():
+            sample=nodes()['respina']['telemetry'].get('rule_sample') or {}
+            r=sample.get('rules',{}).get('phase4-test',{})
+            return r.get('upload_bytes',0)>=13 and r.get('download_bytes',0)>=13
+        wait(counted)
+        print('PASS actual application-byte counters delivered via Agent heartbeat',flush=True)
         invalid=dict(name='phase4-test',mode='reverse',protocol='tcp',transport='NOT_SUPPORTED',link=spec['link_listen'],user_listen=spec['user_listen'])
         rpc('POST','/api/v1/admin/rules',{'id':entry,'enabled':True,'rules':[invalid]})
         wait(lambda:bool(nodes()['respina']['telemetry']['error']))

@@ -125,6 +125,10 @@ pub(super) fn switch(db: &mut Db, a: &SwitchReq) -> Result<()> {
         .cloned()
         .context("missing standby pair")?;
     ensure!(
+        active.group.is_none() && standby.group.is_none(),
+        "group member; use group API"
+    );
+    ensure!(
         !pair_state(db, &active)? && pair_state(db, &standby)?,
         "expected active and paused pairs"
     );

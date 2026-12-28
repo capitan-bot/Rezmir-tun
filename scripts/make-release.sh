@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
-version=0.6.0
+version=0.7.0
 arch="$(uname -m)"
 case "$arch" in x86_64|aarch64) ;; *) echo "Unsupported release architecture $arch";exit 1;;esac
 cargo build --release --locked --bin rezmir-panel --bin rezmir-agent --bin rezmir-core

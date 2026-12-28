@@ -98,6 +98,7 @@ impl Supervisor {
         Ok(())
     }
     fn spawn(&mut self, path: &Path) -> Result<()> {
+        let _ = fs::remove_file(self.dir.join("core-status.json"));
         let mut command = Command::new(&self.core);
         command
             .arg("run")
@@ -199,12 +200,46 @@ impl Supervisor {
             }
             seen.then_some((rx, tx))
         });
+        let running = self.is_running();
+        let rule_sample = if running {
+            (|| {
+                let path = self.dir.join("core-status.json");
+                if fs::metadata(&path).ok()?.len() > 262144 {
+                    return None;
+                }
+                let v: Value = serde_json::from_slice(&fs::read(path).ok()?).ok()?;
+                let at = v.get("updated_unix")?.as_u64()?;
+                if at > now() + 2 || now().saturating_sub(at) > 10 {
+                    return None;
+                }
+                let rules = v
+                    .get("rules")?
+                    .as_object()?
+                    .iter()
+                    .take(64)
+                    .filter_map(|(name, r)| {
+                        Some((
+                            name.clone(),
+                            serde_json::from_value::<RuleMetrics>(r.get("counters")?.clone())
+                                .ok()?,
+                        ))
+                    })
+                    .collect();
+                Some(RuleSample {
+                    sampled_unix: at,
+                    rules,
+                })
+            })()
+        } else {
+            None
+        };
         Telemetry {
+            rule_sample,
             load1: load,
             memory_total_kib: total,
             memory_available_kib: avail,
             applied_revision: self.applied.revision,
-            core_running: self.is_running(),
+            core_running: running,
             error: self.error.clone(),
             host_rx_bytes: counters.map(|x| x.0),
             host_tx_bytes: counters.map(|x| x.1),

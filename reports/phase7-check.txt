@@ -1,0 +1,17 @@
+    Checking rezmir-core v0.7.0 (/workspace/scratch/eeb73f900246/Rezmir-Phase7)
+warning: use of deprecated function `tokio_rustls::rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> src/control/mod.rs:119:76
+    |
+119 |         ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+    |                                                                            ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated function `tokio_rustls::rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> src/control/mod.rs:131:76
+    |
+131 |         ServerConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+    |                                                                            ^^^^^^^^^^^^^^^^
+
+warning: `rezmir-core` (lib) generated 2 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.93s

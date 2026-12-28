@@ -1,4 +1,4 @@
-name: Rezmir Phase 6 CI
+name: Rezmir Phase 7 CI
 on: [push, pull_request]
 permissions:
   contents: read
@@ -21,5 +21,6 @@ jobs:
       - run: bash tests/phase6_installer.sh
       - run: python3 tests/phase5_panel.py
       - run: python3 tests/phase6_ops.py
+      - run: python3 tests/phase7_groups.py
       - run: node --check assets/panel/app.js
       - run: node tests/phase6_ui.cjs

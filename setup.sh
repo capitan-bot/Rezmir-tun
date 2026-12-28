@@ -2,7 +2,7 @@
 # Interactive front-end to the verified phase 6 installer.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-printf 'Rezmir v0.6.0\n1) Panel (central)\n2) Agent (entry/exit)\n'
+printf 'Rezmir v0.7.0\n1) Panel (central)\n2) Agent (entry/exit)\n'
 read -r -p 'Choose [1/2]: ' role
 case "$role" in
   1)

@@ -58,7 +58,7 @@ else:
         return all(n['online'] and n['telemetry']['core_running'] and n['telemetry']['applied_revision']==n['desired_revision'] for n in ws()['nodes'])
     try:
         p=start(BIN/'rezmir-panel','serve',mg/'panel.json',environment=env);wait(lambda:rpc('GET','/health')['ok'])
-        run('python3',ROOT/'installer/check-panel.py',mg/'panel.json','0.6.0')
+        run('python3',ROOT/'installer/check-panel.py',mg/'panel.json','0.7.0')
         get('ops/status',key='wrong',expected=401);post('ops/backup-now',{},key='wrong',expected=401)
         wait(lambda:len(ops()['backups'])>=1)
         assert ops()['schedule']=='daily';print('PASS verified TLS installer health check, authenticated operations, automatic initial daily backup',flush=True)

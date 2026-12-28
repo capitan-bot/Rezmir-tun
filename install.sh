@@ -4,7 +4,7 @@ set -Eeuo pipefail
 umask 077
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 BASE=/opt/rezmir
-VERSION=0.6.0
+VERSION=0.7.0
 usage(){
  cat <<'HELP'
 Rezmir 0.6 — Linux/systemd

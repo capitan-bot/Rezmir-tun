@@ -372,26 +372,84 @@ async fn udp_exit_pumps<R: AsyncRead + Unpin, W: AsyncWrite + Unpin>(
     };
     tokio::select! {r=up=>r,r=down=>r}
 }
+// Count application bytes without additional payload buffers or locks.
+struct Metered<T> {
+    inner: T,
+    c: Arc<smart::Counters>,
+}
+impl<T: AsyncRead + Unpin> AsyncRead for Metered<T> {
+    fn poll_read(
+        mut self: std::pin::Pin<&mut Self>,
+        cx: &mut std::task::Context<'_>,
+        buf: &mut tokio::io::ReadBuf<'_>,
+    ) -> std::task::Poll<std::io::Result<()>> {
+        let before = buf.filled().len();
+        let result = std::pin::Pin::new(&mut self.inner).poll_read(cx, buf);
+        if matches!(result, std::task::Poll::Ready(Ok(()))) {
+            self.c.upload_bytes.fetch_add(
+                (buf.filled().len() - before) as u64,
+                std::sync::atomic::Ordering::Relaxed,
+            );
+        }
+        result
+    }
+}
+impl<T: AsyncWrite + Unpin> AsyncWrite for Metered<T> {
+    fn poll_write(
+        mut self: std::pin::Pin<&mut Self>,
+        cx: &mut std::task::Context<'_>,
+        buf: &[u8],
+    ) -> std::task::Poll<std::io::Result<usize>> {
+        let result = std::pin::Pin::new(&mut self.inner).poll_write(cx, buf);
+        if let std::task::Poll::Ready(Ok(n)) = result {
+            self.c
+                .download_bytes
+                .fetch_add(n as u64, std::sync::atomic::Ordering::Relaxed);
+        }
+        result
+    }
+    fn poll_flush(
+        mut self: std::pin::Pin<&mut Self>,
+        cx: &mut std::task::Context<'_>,
+    ) -> std::task::Poll<std::io::Result<()>> {
+        std::pin::Pin::new(&mut self.inner).poll_flush(cx)
+    }
+    fn poll_shutdown(
+        mut self: std::pin::Pin<&mut Self>,
+        cx: &mut std::task::Context<'_>,
+    ) -> std::task::Poll<std::io::Result<()>> {
+        std::pin::Pin::new(&mut self.inner).poll_shutdown(cx)
+    }
+}
 async fn entry_udp_session(
     group: smart::Group,
     s: Arc<UdpSocket>,
     peer: SocketAddr,
     mut q: mpsc::Receiver<Vec<u8>>,
 ) -> Result<()> {
+    let start = std::time::Instant::now();
     let l = group.acquire().await?;
+    let c = group.counters();
+    let _session = c.session(start.elapsed());
     let (mut rd, mut wr) = tokio::io::split(l);
     let mut b = vec![0; MAX_DGRAM];
     let up = async {
         while let Ok(Some(p)) = timeout(UDP_IDLE, q.recv()).await {
             wr.write_all(&p).await?;
             wr.flush().await?;
+            c.upload_bytes.fetch_add(
+                p.len().saturating_sub(2) as u64,
+                std::sync::atomic::Ordering::Relaxed,
+            );
         }
         Ok::<(), anyhow::Error>(())
     };
     let down = async {
         loop {
             let n = timeout(UDP_IDLE, frame_read(&mut rd, &mut b)).await??;
-            s.send_to(&b[..n], peer).await?;
+            let sent = s.send_to(&b[..n], peer).await?;
+            c.download_bytes
+                .fetch_add(sent as u64, std::sync::atomic::Ordering::Relaxed);
         }
         #[allow(unreachable_code)]
         Ok::<(), anyhow::Error>(())
@@ -416,9 +474,12 @@ async fn run_entry(r: Rule, t: Tls, state: smart::State) -> Result<()> {
                 tokio::spawn(async move {
                     let _p = permit;
                     let result = async {
-                        let mut s = s;
                         s.set_nodelay(true)?;
+                        let start = std::time::Instant::now();
                         let mut l = group.acquire().await?;
+                        let c = group.counters();
+                        let _session = c.session(start.elapsed());
+                        let mut s = Metered { inner: s, c };
                         let n = r.profile.copy_buffer();
                         tokio::io::copy_bidirectional_with_sizes(&mut s, &mut l, n, n).await?;
                         Ok::<(), anyhow::Error>(())

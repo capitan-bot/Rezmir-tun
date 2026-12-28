@@ -1,0 +1,2 @@
+PASS grouped wizard transport visibility, disabled spoof, role selection, port parser, revision payload
+PASS dynamic settings / Telegram form / backup list / monitoring render with sample fixture (not visual browser test)
